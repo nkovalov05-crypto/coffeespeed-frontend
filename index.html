@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeSpeed — Швидке замовлення кави</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>☕ CoffeeSpeed</h1>
+    <p>Швидке замовлення кави онлайн</p>
+    <nav class="main-nav">
+      <button id="nav-menu-btn" class="nav-btn active" onclick="switchTab('client')">Меню та Замовлення</button>
+      <button id="nav-admin-btn" class="nav-btn" onclick="switchTab('admin')">Панель Адміністратора 🛠️</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- КЛІЄНТСЬКА СЕКЦІЯ -->
+    <div id="client-view">
+      <section>
+        <h2>Меню Кав'ярні</h2>
+        <div id="menu-container" class="menu-grid">
+          <p class="loading">Завантаження меню з сервера...</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Кошик Замовлення</h2>
+        <div id="cart-items" class="cart-list">
+          <p class="empty-cart">Кошик порожній. Оберіть позиції з меню вище.</p>
+        </div>
+        <div class="cart-total">
+          <strong>Загальна сума: <span id="cart-total-price">0</span> ₴</strong>
+        </div>
+      </section>
+
+      <section>
+        <h2>Оформити Замовлення</h2>
+        <form id="order-form" novalidate>
+          <div class="form-group">
+            <label for="customer-name">Ваше ім'я:</label>
+            <input type="text" id="customer-name" placeholder="Олександр" required minlength="2">
+            <span class="field-error" id="err-customer"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">Номер телефону:</label>
+            <input type="tel" id="customer-phone" placeholder="+380971234567" required>
+            <span class="field-error" id="err-phone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pickup-time">Час забору:</label>
+            <input type="text" id="pickup-time" placeholder="через 15 хвилин або 14:30" required>
+            <span class="field-error" id="err-pickup"></span>
+          </div>
+
+          <button type="submit" id="submit-btn" disabled>Підтвердити замовлення</button>
+        </form>
+
+        <div id="status-message" class="status-msg"></div>
+      </section>
+    </div>
+
+    <!-- ПАНЕЛЬ АДМІНІСТРАТОРА -->
+    <div id="admin-view" style="display: none;">
+      <section>
+        <div class="admin-header">
+          <h2>Управління Замовленнями</h2>
+          <button onclick="fetchAdminOrders()" class="btn-secondary">Оновити список 🔄</button>
+        </div>
+        <div id="admin-orders-container">
+          <p class="loading">Завантаження замовлень...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
